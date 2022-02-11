@@ -6,7 +6,7 @@ This is largely documentation of the `--pcfrom` option and why decisions were ma
 
 HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" for safe usage is 2000, `qcl` won't enable KVM acceleration by default until `--pcfrom 2001` is used.  The options `--nohvf`, `--nokvm`, `--usehvf`, and `--usekvm` can be used to override decisions made by `qcl`.  (HVF and KVM are synonymous to `qcl` -- it will use the appropriate accelerator for the platform it's running on.)
 
-| Operating System   | RTM  | KVM Problems |
+| Operating System   | RTR  | KVM Problems |
 |--------------------|:----:|--------------|
 | Windows 95         | 1995 | Assumed from Windows 98 |
 | Red Hat Linux 5.0  | 1997 | Hangs the cirrus driver |
