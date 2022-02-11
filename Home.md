@@ -63,3 +63,26 @@ While choosing a CPU can be done largely independent of the operating system in 
 
 :x: = No drivers / does not work at all • :clock10: = OS pre-dates GPU • :shit: = Card supported but emulation flawed • :ok: = Fully works.
 
+## Networking
+
+Networking also relies on OS support.
+
+While Windows support for NE2000 is good, Linux support for the card is bleh.
+
+To resolve the support timeline for `pcnet`, `qcl` uses `ne2k_pci` up to `--pcfrom 1996` and uses `pcnet` for `--pcfrom 1997` and `--pcfrom 1998`
+
+The Realtek 8139 has good support from both Linux and Windows.  `qcl` implements `rtl8139` starting with `--pcfrom 2000`
+
+| Operating System | RTR  | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 |
+|------------------|:----:|:----------------:|:-------------:|:---------------:|:--------------:|
+| Windows 95       | 1995 | :ok:             | :clock10:     | :clock10:       | :clock10:      |
+| Red Hat 5.0      | 1997 | :x:              | :ok:          | :clock10:       | :clock10:      |
+| Windows 98       | 1998 | :ok:             | :ok:          | :clock10:       | :clock10:      |
+| Turbo Linux 6.0  | 2000 | :x:              | :ok:          | :ok:            | :clock10:      |
+| Windows 2000 Pro | 2000 | :ok:             | :ok:          | :ok:            | :clock10:      |
+| Windows XP       | 2001 | :ok:             | :ok:          | :ok:            | :clock10:      |
+| Mandrake 8.1     | 2001 |                  | :ok:          | :ok:            | :clock10:      |
+| Arch Linux 0.1   | 2002 |                  |               |                 | :clock10:      |
+| Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
+| SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
+
