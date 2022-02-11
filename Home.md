@@ -29,6 +29,12 @@ While AMD released the AMD Athlon 64 in 2003, there is no `ahtlon64` target.  Th
 
 As far as the `athlon` target is concerned, that's passed on in favor of Pentium III since AMD has announced that it even they will be dropping 3DNow! instructions from their future processors.
 
+Core count clamping is based on real _consumer_ hardware.  For Windows 95/98/ME, this really should not be overridden as they were never designed with SMP in mind.  Windows 2000 _was_ designed with SMP in mind. but the Professional version is restricted to 2 CPUs. (The concept of multi-core CPUs was not a thing when Windows 2000 was released, so the only way to do SMP was more CPUs.)  Older Linuxes will also not support SMP if that wasn't a thing when the OS was released.  (There will usually be an SMP kernel option if your legacy Linux distro supports it.)
+
+Keep in mind that `qcl` will only "clamp" core counts.  This means that if auto-detection suggests running with 4 cores, it will not bump up the core count to 12 because you want to run a Westmere or later CPU.  But if you want to run a pentium3 CPU, `qcl` will take that 4-core auto-detection and bump it down to 1.
+
+You can force a core count with `--cores <n>` if you do not like what `qcl` suggests.
+
 | Year | CPU         | Cores |
 |------|-------------|:-----:|
 | 1993 | pentium     |   1   |
