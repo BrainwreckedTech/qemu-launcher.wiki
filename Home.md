@@ -48,16 +48,18 @@ VirtIO was introduced in 2013, so hardware targeting stops here in favor of usin
 
 While choosing a CPU can be done largely independent of the operating system in use, graphics selection relies more on what drivers operating sytems bundled at the time.
 
-| GPU                                      | Mfgd | W95       | RH 5.0    | W98       | TL 6.0    | W2K       | ML 8.1 | Fedora 1 | SuSE 9.3 |
-|------------------------------------------|:----:|:---------:|:---------:|:---------:|:---------:|:---------:|:------:|:--------:|:--------:|
-| OS Release Year                          |      | 1995      | 1997      | 1998      | 2000      | 2000      | 2001   |   2003   |   2005   |
-| cirrus-vga<br>(GD-5446)                  | 1996 | :ok:      | :shit:    | :ok:      | :shit:    | :ok:      | :ok:   |
-| ati-vga,model=rage128p<br>(Rage 128 Pro) | 1999 | :clock10: | :clock10: | :clock10: | :x:       | :x:       | :x:    | :shit:   | :ok:     |
-| ati-vga,model=rv100<br>(Radeon 7000)     | 2001 | :clock10: | :clock10: | :clock10: | :clock10: | :clock10: | :x:    | :shit:   | :ok:     |
-| VGA (vesa)                               |  N/A | :x:       | :x:       | :x:       | :x:       | :x:       | :x:    | :ok:     | :ok:     |
+| Operating System | RTR  | cirrus-vga | ati-vga<br>model=rage128p | ati-vga<br>model=rv100 | VGA  |
+|------------------|:----:|:----------:|:-------------------------:|:----------------------:|:----:|
+| Windows 95       | 1995 | :ok:       | :clock10:                 | :clock10:              |      |
+| Red Hat 5.0      | 1997 | :shit:     | :clock10:                 | :clock10:              | :x:  |
+| Windows 98       | 1998 | :ok:       | :clock10:                 | :clock10:              |      |
+| Turbo Linux 6.0  | 2000 | :shit:     | :x:                       | :clock10:              |      |
+| Windows 2000 Pro | 2000 | :ok:       | :x:                       | :clock10:              |      |
+| Windows XP       | 2001 | :ok:       |                           |                        |      |
+| Mandrake 8.1     | 2001 | :ok:       | :x:                       | :x:                    |      |
+| Arch Linux 0.1   | 2002 |            |                           |                        | :ok: |
+| Fedora Core 1    | 2003 |            | :shit:                    | :shit:                 | :ok: |
+| SuSE 9.3 Pro     | 2005 |            | :ok:                      | :ok:                   | :ok: |
 
-:x: = No drivers / does not work at all
-:clock10: = OS was released before the card was even available
-:shit: = Card supported but emulation flawed
-:ok: = Fully works.
+:x: = No drivers / does not work at all • :clock10: = OS pre-dates GPU • :shit: = Card supported but emulation flawed • :ok: = Fully works.
 
