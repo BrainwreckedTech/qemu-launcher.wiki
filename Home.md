@@ -46,7 +46,11 @@ VirtIO was introduced in 2013, so hardware targeting stops here in favor of usin
 
 ## GPU Selection
 
-While choosing a CPU can be done largely independent of the operating system in use, graphics selection relies more on what drivers operating sytems bundled at the time.
+While choosing a CPU can be done largely independent of the operating system in use, GPU selection relies more on what drivers operating sytems bundled at the time.  Unfortunately, QEMU does not offer much in the way of emulating real hardware.  The `ati-vga` options are mostly aimed at Macs and are rendered moot as options by VESA (VGA) support.
+
+While Windows can _technically_ run with QEMU's VGA, graphics rendering is done by a "fallback" VGA driver that is extremely slow and limited up through Windows XP.  Windows Vista has proper VESA support.
+
+Early Linux support for QEMU's VGA can be even worse.  While it _does_ run, the resolution is extremely low (320x240).  Proper support of QEMU's VGA comes with the `vesa` driver in XFree86.
 
 | Operating System | RTR  | cirrus-vga | ati-vga<br>model=rage128p | ati-vga<br>model=rv100 | VGA  |
 |------------------|:----:|:----------:|:-------------------------:|:----------------------:|:----:|
