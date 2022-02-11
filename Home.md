@@ -55,7 +55,7 @@ While choosing a CPU can be done largely independent of the operating system in 
 | Windows 98       | 1998 | :ok:       | :clock10:                 | :clock10:              |      |
 | Turbo Linux 6.0  | 2000 | :shit:     | :x:                       | :clock10:              |      |
 | Windows 2000 Pro | 2000 | :ok:       | :x:                       | :clock10:              |      |
-| Windows XP       | 2001 | :ok:       |                           |                        |      |
+| Windows XP       | 2001 | :ok:       | :x:                       | :x:                    |      |
 | Mandrake 8.1     | 2001 | :ok:       | :x:                       | :x:                    |      |
 | Arch Linux 0.1   | 2002 |            |                           |                        | :ok: |
 | Fedora Core 1    | 2003 |            | :shit:                    | :shit:                 | :ok: |
