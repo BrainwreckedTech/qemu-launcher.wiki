@@ -65,13 +65,13 @@ While choosing a CPU can be done largely independent of the operating system in 
 
 ## Networking
 
-Networking also relies on OS support.
+Networking also relies on OS support.  While Windows support for NE2000 is good, Linux support for the card is bleh.  Good NIC support between the two starts with the AMD PCnet card.  The Realtek 8139 also has good support on both Linux and Windows. 
 
-While Windows support for NE2000 is good, Linux support for the card is bleh.
+`qcl` uses `ne2k_pci` up to `--pcfrom 1996` and uses `pcnet` for `--pcfrom 1997` and `--pcfrom 1998`
 
-To resolve the support timeline for `pcnet`, `qcl` uses `ne2k_pci` up to `--pcfrom 1996` and uses `pcnet` for `--pcfrom 1997` and `--pcfrom 1998`
+`qcl` implements `rtl8139` starting with `--pcfrom 2000`
 
-The Realtek 8139 has good support from both Linux and Windows.  `qcl` implements `rtl8139` starting with `--pcfrom 2000`
+These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` options.
 
 | Operating System | RTR  | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 |
 |------------------|:----:|:----------------:|:-------------:|:---------------:|:--------------:|
