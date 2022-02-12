@@ -15,7 +15,12 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | Windows 2000       | 2000 | No problems |
 | Mandrake Linux 8.1 | 2001 | No problems |
 | Fedora Core 1      | 2003 | No problems |
-| SuSE Linux 9.3     | 2003 | No problems |
+| SuSE Linux 9.3     | 2005 | No problems |
+| Ubuntu 6.06 LTS    | 2006 | No problems |
+| Ubuntu 6.10 LTS    | 2006 | No problems |
+| Ubuntu 7.04 LTS    | 2007 | No problems |
+| Ubuntu 7.10 LTS    | 2007 | No problems |
+| Ubuntu 8.04 LTS    | 2008 | No problems |
 
 ## CPU selection
 
@@ -79,20 +84,31 @@ While Windows can _technically_ run with QEMU's VGA, graphics rendering is done 
 
 Early Linux support for QEMU's VGA can be even worse.  While it _does_ run, the resolution is extremely low (320x240).  Proper support of QEMU's VGA comes with the `vesa` driver in XFree86.
 
-| Operating System | RTR  | cirrus-vga | ati-vga<br>model=rage128p | ati-vga<br>model=rv100 | VGA  |
-|------------------|:----:|:----------:|:-------------------------:|:----------------------:|:----:|
-| Windows 95       | 1995 | :ok:       | :clock10:                 | :clock10:              |      |
-| Red Hat 5.0      | 1997 | :shit:     | :clock10:                 | :clock10:              | :x:  |
-| Windows 98       | 1998 | :ok:       | :clock10:                 | :clock10:              |      |
-| Turbo Linux 6.0  | 2000 | :shit:     | :x:                       | :clock10:              |      |
-| Windows 2000 Pro | 2000 | :ok:       | :x:                       | :clock10:              |      |
-| Windows XP       | 2001 | :ok:       | :x:                       | :x:                    |      |
-| Mandrake 8.1     | 2001 | :ok:       | :x:                       | :x:                    |      |
-| Arch Linux 0.1   | 2002 |            |                           |                        | :ok: |
-| Fedora Core 1    | 2003 |            | :shit:                    | :shit:                 | :ok: |
-| SuSE 9.3 Pro     | 2005 |            | :ok:                      | :ok:                   | :ok: |
+Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resolutions.  When it doesn't, the VM hangs.  In the latter case, switching over to `cirrus-vga` solves the problem.  To be honest, Canonical is known for patching the holy bejeezus out of everything.  This includes patches made for compatibility with arcane architectures they choose to support over Debian.  And instead of limiting that patch to that architecture, the patch will carry over to the mainstream platforms as well for the sake of "consistency".  The `bochs_drm` kernel module is a sore example of this, being patched out for _all_ platforms because ppc64le doesn't like it.
 
-:x: = No drivers / does not work at all • :clock10: = OS pre-dates GPU • :shit: = Card supported but emulation flawed • :ok: = Fully works.
+| Operating System | RTR  | cirrus-vga | ati-vga<br>model=rage128p | ati-vga<br>model=rv100 | VGA   |
+|------------------|:----:|:----------:|:-------------------------:|:----------------------:|:-----:|
+| Windows 95       | 1995 | :ok:       | :clock10:                 | :clock10:              |       |
+| Red Hat 5.0      | 1997 | :shit:     | :clock10:                 | :clock10:              | :x:   |
+| Windows 98       | 1998 | :ok:       | :clock10:                 | :clock10:              |       |
+| Turbo Linux 6.0  | 2000 | :shit:     | :x:                       | :clock10:              |       |
+| Windows 2000 Pro | 2000 | :ok:       | :x:                       | :clock10:              |       |
+| Windows XP       | 2001 | :ok:       | :x:                       | :x:                    |       |
+| Mandrake 8.1     | 2001 | :ok:       | :x:                       | :x:                    |       |
+| Arch Linux 0.1   | 2002 |            |                           |                        | :ok:  |
+| Fedora Core 1    | 2003 |            | :shit:                    | :shit:                 | :ok:  |
+| SuSE 9.3 Pro     | 2005 |            | :ok:                      | :ok:                   | :ok:  |
+| Ubuntu 6.06 LTS  | 2006 | :ok:       | :x:                       | :x:                    | :sos: |
+| Ubuntu 6.10      | 2006 | :ok:       | :x:                       | :x:                    | :x:   |
+| Ubuntu 7.04      | 2007 | :ok:       | :x:                       | :x:                    | :x:   |
+| Ubuntu 7.10      | 2007 | :ok:       | :x:                       | :x:                    | :x:   |
+| Ubuntu 8.04 LTS  | 2008 | :ok:       | :x:                       | :x:                    | :sos: |
+
+:x: = No drivers / does not work at all<br>
+:clock10: = OS pre-dates GPU <br>
+:shit: = Card supported but emulation flawed<br>
+:sos: = Card works but needs help<br>
+:ok: = Fully works.
 
 ## Networking
 
@@ -116,6 +132,10 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 | Arch Linux 0.1   | 2002 |                  |               |                 | :clock10:      |
 | Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
 | SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
+| Ubuntu 6.10      | 2006 |                  |               | :ok:            | :clock10:      |
+| Ubuntu 7.04      | 2007 |                  |               | :ok:            | :clock10:      |
+| Ubuntu 7.10      | 2007 |                  |               | :ok:            | :clock10:      |
+| Ubuntu 8.04 LTS  | 2008 |                  |               | :ok:            | :clock10:      |
 
 ## Pointing Device
 
