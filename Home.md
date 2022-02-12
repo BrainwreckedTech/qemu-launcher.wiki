@@ -153,3 +153,26 @@ Full Linux support for the QEMU tablet device comes with the `vmmouse` driver fo
 Given that Fedora Core 1 loses all mouse movement with `usb-tablet`, `qcl` doesn't enable that device until `--pcfrom 2004`.  If further testing proves Fedora Core 1 to be more of an outlier then `qcl` will enable `usb-tablet` earlier as appropriate.
 
 The pointing device `qcl` chooses can always be over-ridden with `--mouse` and `--tablet`.
+
+## The End Result
+
+| Year | Machine | KVM | CPU              | SMP | RAM        | Storage | SCSI Card | GPU        | NIC     | Mouse      | Sound          |
+|------|:-------:|:---:|:----------------:|:---:|:----------:|---------|-----------|------------|---------|------------|----------------|
+| 1995 | pc      | :x: | 486              | 1   | 64MB       | F/I/S   | am53c974  | cirrus-vga | ne2k    | PS/2       | sb16           |
+| 1996 | pc      | :x: | pentium          | 1   | 128MB      | F/I/S   | am53c974  | cirrus-vga | ne2k    | PS/2       | sb16           |
+| 1997 | pc      | :x: | pentium2         | 1   | 256MB      | F/I/S   | am53c974  | cirrus-vga | pcnet   | PS/2       | sb16           |
+| 1998 | pc      | :x: | pentium2         | 1   | 384MB      | F/I/S   | am53c974  | cirrus-vga | pcnet   | PS/2       | sb16           |   
+| 1999 | pc      | :x: | pentium3         | 1   | 448MB      | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | sb16           |
+| 2000 | pc      | :x: | pentium3         | 1   | 768MB      | F/I/S   | dc390     | cirrus-vga | rtl8139 | PS/2       | ac97           |
+| 2001 | pc      | :o: | pentium3         | 1   | 1GB        | F/I/S   | dc390     | cirrus-vga | rtl8139 | PS/2       | ac97           |
+| 2002 | pc      | :o: | pentium3         | 1   | 2GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
+| 2003 | pc      | :o: | pentium3         | 1   | 3GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
+| 2004 | pc      | :o: | Opteron_G1       | 1   | 4GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
+| 2006 | pc      | :o: | Conroe           | 2   | 8GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
+| 2007 | pc      | :o: | Penryn           | 4   | :infinity: | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
+| 2008 | pc      | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
+| 2009 | q335    | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2010 | q335    | :o: | Westmere-IBRS    | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2011 | q335    | :o: | SandyBridge-IBRS | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2012 | q335    | :o: | InvyBridge-IBRS  | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2013 | q335    | :o: | Haswell-IBRS     | 16  | :infinity: | F/I/S/A | dc390     | VGA        | e1000e  | usb-tablet | ich9-intel-hda |
