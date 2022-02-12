@@ -117,3 +117,18 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 | Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
 | SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
 
+## Pointing Device
+
+On Windows, support for tablet devices starts with Windows 2000.  It works as expected, end of story.  Delightfully boring.
+
+For Linux, the story is a bit more interesting.  (Some might say evil.)
+
+You can pretty much tell when there is zero tablet support because mouse tracking is...frustrating.  Tracking always picks up where it left off.  This means that if you exited bottom-left and re-enter top-left, the mouse cursor is still at the bottom-left of the screen.  Moving up in this situation leads to the host's cursor leaving the top of the window, and leaving the guesn'ts mouse cursor in a slightly-higher place than before.  Even more frustrating, mouse tracking isn't 1:1 with the guest.  This leads to edge run-ins where the guest's cursor runs into the screen edge while the host's mouse cursor "plays catch-up".
+
+That's not the evil part.  The same goes for Windows 95 and 98, and the beahvior is bad enough to clue you into the fact that something isn't right.  The evil part is "partial support".  This is when your mouse cursor _can_ jump as you exit and re-enter the guesn't screen, but tracking still isn't 1:1 with the host so you still get edge run-ins.  What you are witnessing in this instance is `wacom` support.  This X mouse driver allows for those jumps but its tracking is still not 1:1 with the host.
+
+Full Linux support for the QEMU tablet device comes with the `vmmouse` driver for X.  With this driver, the guest's mouse cursor will track the host's mouse cursor 1:1, resulting in completely expected behavior as the host's mouse cursor enters and exits the guest's display.
+
+Given that Fedora Core 1 loses all mouse movement with `usb-tablet`, `qcl` doesn't enable that device until `--pcfrom 2004`.  If further testing proves Fedora Core 1 to be more of an outlier then `qcl` will enable `usb-tablet` earlier as appropriate.
+
+The pointing device `qcl` chooses can always be over-ridden with `--mouse` and `--tablet`.
