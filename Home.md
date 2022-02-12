@@ -171,8 +171,8 @@ The pointing device `qcl` chooses can always be over-ridden with `--mouse` and `
 | 2006 | pc      | :o: | Conroe           | 2   | 8GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
 | 2007 | pc      | :o: | Penryn           | 4   | :infinity: | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
 | 2008 | pc      | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
-| 2009 | q335    | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
-| 2010 | q335    | :o: | Westmere-IBRS    | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
-| 2011 | q335    | :o: | SandyBridge-IBRS | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
-| 2012 | q335    | :o: | InvyBridge-IBRS  | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
-| 2013 | q335    | :o: | Haswell-IBRS     | 16  | :infinity: | F/I/S/A | dc390     | VGA        | e1000e  | usb-tablet | ich9-intel-hda |
+| 2009 | q35     | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2010 | q35     | :o: | Westmere-IBRS    | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2011 | q35     | :o: | SandyBridge-IBRS | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2012 | q35     | :o: | InvyBridge-IBRS  | 12  | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
+| 2013 | q35     | :o: | Haswell-IBRS     | 16  | :infinity: | F/I/S/A | dc390     | VGA        | e1000e  | usb-tablet | ich9-intel-hda |
