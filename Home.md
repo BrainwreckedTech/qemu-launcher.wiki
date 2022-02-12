@@ -50,6 +50,27 @@ You can force a core count with `--cores <n>` if you do not like what `qcl` sugg
 
 VirtIO was introduced in 2013, so hardware targeting stops here in favor of using VirtIO.
 
+## RAM Capacity
+
+`qcl` tries to represent what was available at the time while also considering OS limitations.
+
+Windows 95/98/ME all have a bug that occurs when there's 480MB or more of RAM.
+
+| Year | Low Max | 2nd Highest Max | Max Max | qcl default |
+|------|---------|-----------------|---------|-------------|
+| 1995 | 64MB    | 64MB            | 64MB    | 64MB        |
+| 1996 | 64MB    | 128MB           | 512MB   | 128MB       |
+| 1997 | 128MB   | 256MB           | 512MB   | 256MB       |
+| 1998 | 128MB   | 384MB           | 512MB   | 384MB       |
+| 1999 | 256MB   | 768MB           | 1GB     | 448MB       |
+| 2000 | 384MB   | 768MB           | 1.5GB   | 768MB       |
+| 2001 | 768MB   | 1GB             | 1.5GB   | 1GB         |
+| 2002 | 1GB     | 1.5GB           | 1.5GB   | 2GB         |
+| 2003 | 2GB     | 3GB             | 4GB     | 3GB         |
+| 2004 |         |                 |         | 4GB         |
+| 2005 |         |                 |         | 8GB         |
+
+After 2005 `qcl` sets the RAM limiter to 999999999
 ## GPU Selection
 
 While choosing a CPU can be done largely independent of the operating system in use, GPU selection relies more on what drivers operating sytems bundled at the time.  Unfortunately, QEMU does not offer much in the way of emulating real hardware.  The `ati-vga` options are mostly aimed at Macs and are rendered moot as options by VESA (VGA) support.
