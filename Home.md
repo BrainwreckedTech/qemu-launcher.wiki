@@ -143,20 +143,20 @@ Networking also relies on OS support.  While Windows support for NE2000 is good,
 
 These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` options.
 
-| Operating System | RTR  | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 |
-|------------------|:----:|:----------------:|:-------------:|:---------------:|:--------------:|
+| Operating System | RTR  | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 | Notes |
+|------------------|:----:|:----------------:|:-------------:|:---------------:|:--------------:|-------|
 | Windows 95       | 1995 | :ok:             | :clock10:     | :clock10:       | :clock10:      |
-| Red Hat 5.0      | 1997 | :x:              | :ok:          | :clock10:       | :clock10:      |
+| Red Hat 5.0      | 1997 | :x:              | :ok:          | :clock10:       | :clock10:      |       
 | Windows 98       | 1998 | :ok:             | :ok:          | :clock10:       | :clock10:      |
-| Turbo Linux 6.0  | 2000 | :x:              | :ok:          | :x:             | :clock10:      |
+| Turbo Linux 6.0  | 2000 | :x:              | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
 | Windows 2000 Pro | 2000 | :ok:             | :ok:          | :ok:            | :clock10:      |
-| Windows XP       | 2001 | :ok:             | :ok:          | :ok:            | :clock10:      |
-| Mandrake 8.1     | 2001 |                  | :ok:          | :ok:            | :clock10:      |
+| Windows XP Home  | 2001 | :ok:             | :ok:          | :ok:            | :clock10:      |
+| Mandrake 8.1     | 2001 |                  | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
 | Arch Linux 0.1   | 2002 |                  |               |                 | :clock10:      |
 | Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
 | SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
 | Ubuntu 6.10      | 2006 |                  |               | :ok:            | :clock10:      |
-| Windows Vista HP | 2007 | :x:              | :x:           | :ok:            | :clock10:      |
+| Windows Vista HP | 2007 | :x:              | :x:           | :ok:            | :clock10:      | NE2000 and PCnet drivers no longer on disc |
 | Ubuntu 7.04      | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 7.10      | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 8.04 LTS  | 2008 |                  |               | :ok:            | :clock10:      |
