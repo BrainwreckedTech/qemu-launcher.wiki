@@ -18,7 +18,7 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | SuSE Linux 9.3     | 2005 | No problems |
 | Ubuntu 6.06 LTS    | 2006 | No problems |
 | Ubuntu 6.10 LTS    | 2006 | No problems |
-| Ubuntu 7.04 LTS    | 2007 | No problems |
+| Ubuntu 7.04 LTS    | 2007 | Hangs the kernel boot |
 | Ubuntu 7.10 LTS    | 2007 | No problems |
 | Ubuntu 8.04 LTS    | 2008 | No problems |
 
@@ -86,23 +86,23 @@ Early Linux support for QEMU's VGA can be even worse.  While it _does_ run, the 
 
 Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resolutions.  When it doesn't, the VM hangs.  In the latter case, switching over to `cirrus-vga` solves the problem.  To be honest, Canonical is known for patching the holy bejeezus out of everything.  This includes patches made for compatibility with arcane architectures they choose to support over Debian.  And instead of limiting that patch to that architecture, the patch will carry over to the mainstream platforms as well for the sake of "consistency".  The `bochs_drm` kernel module is a sore example of this, being patched out for _all_ platforms because ppc64le doesn't like it.
 
-| Operating System | RTR  | cirrus-vga | ati-vga<br>model=rage128p | vmware-svga | ati-vga<br>model=rv100 | VGA       |
-|------------------|:----:|:----------:|:-------------------------:|:-----------:|:----------------------:|:---------:|
-| Windows 95       | 1995 | :ok:       | :clock10:                 | :clock10:   | :clock10:              | :clock10: |
-| Red Hat 5.0      | 1997 | :shit:     | :clock10:                 | :clock10:   | :clock10:              | :clock10: |
-| Windows 98       | 1998 | :ok:       | :clock10:                 | :clock10:   | :clock10:              | :clock10: |
-| Turbo Linux 6.0  | 2000 | :shit:     | :x:                       | :x:         | :clock10:              | :clock10: |
-| Windows 2000 Pro | 2000 | :ok:       | :x:                       | :x:         | :clock10:              | :clock10: |
-| Windows XP       | 2001 | :ok:       | :x:                       | :x:         | :x:                    | :clock10: |
-| Mandrake 8.1     | 2001 | :ok:       | :x:                       |             | :x:                    | :clock10: |
-| Arch Linux 0.1   | 2002 |            |                           |             |                        | :ok:      |
-| Fedora Core 1    | 2003 | :ok:       | :shit:                    | :ok:        | :shit:                 | :ok:      |
-| SuSE 9.3 Pro     | 2005 |            | :ok:                      | :x:         | :ok:                   | :warning: |
-| Ubuntu 6.06 LTS  | 2006 | :ok:       | :x:                       | :ok:        | :x:                    | :sos:     |
-| Ubuntu 6.10      | 2006 | :ok:       | :x:                       | :ok:        | :x:                    | :x:       |
-| Ubuntu 7.04      | 2007 | :ok:       | :x:                       | :ok:        | :x:                    | :x:       |
-| Ubuntu 7.10      | 2007 | :ok:       | :x:                       | :ok:        | :x:                    | :x:       |
-| Ubuntu 8.04 LTS  | 2008 | :ok:       | :x:                       | :ok:        | :x:                    | :sos:     |
+| Operating System | RTR  | kernel | X     | cirrus-vga | ati-vga<br>rage128p | vmware-svga | ati-vga<br>rv100 | VGA       |
+|------------------|:----:|:------:|:-----:|:----------:|:-------------------:|:-----------:|:----------------:|:---------:|
+| Windows 95       | 1995 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Red Hat 5.0      | 1997 | 2.0.32 | N/A   | :shit:     | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Windows 98       | 1998 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Turbo Linux 6.0  | 2000 | 2.2.14 | 3.3.6 | :shit:     | :x:                 | :x:         | :clock10:        | :clock10: |
+| Windows 2000 Pro | 2000 |        |       | :ok:       | :x:                 | :x:         | :clock10:        | :clock10: |
+| Windows XP       | 2001 |        |       | :ok:       | :x:                 | :x:         | :x:              | :clock10: |
+| Mandrake 8.1     | 2001 | 2.4.8  | 3.3.6 | :warning:  | :x:                 |             | :x:              | :clock10: |
+| Arch Linux 0.1   | 2002 | 2.4.18 | 4.2.0 |            |                     |             |                  | :ok:      |
+| Fedora Core 1    | 2003 | 2.4.22 | 4.3.0 | :ok:       | :shit:              | :ok:        | :shit:           | :ok:      |
+| SuSE 9.3 Pro     | 2005 | 2.6.11 | 6.8.2 |            | :ok:                | :x:         | :ok:             | :warning: |
+| Ubuntu 6.06 LTS  | 2006 | 2.6.15 | 7.0.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
+| Ubuntu 6.10      | 2006 | 2.6.17 | 7.1.1 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Ubuntu 7.04      | 2007 | 2.6.20 | 1.3   | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Ubuntu 7.10      | 2007 | 2.6.22 | 7.2.0 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Ubuntu 8.04 LTS  | 2008 | 2.6.24 | 1.4.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
 
 :clock10: = OS pre-dates GPU <br>
 :x: = No drivers / does not work at all<br>
@@ -110,6 +110,26 @@ Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resol
 :sos: = Card works but needs help<br>
 :warning: = Uses wrong driver, but works<br>
 :ok: = Fully works.
+
+### Linux Support
+
+Linux support can be tracked back to when modules first appear in the kernel or Xorg git repositories.  Unfortunately, there are transitions that makes complete reverse traversal impossible.  The Linux kernel moved to git in 2005.  And Xorg split from XFree86 starting in 2003.  So tracking anything before these dates relies on copyright notices and actually running code.
+
+Note that the Linux kernel not having a driver isn't necessarily a show stopper.  Most often this results in the kernel using a standard 80x25 text display.  With a DRM driver the cosnole will expand to the native resoultion of the monitor.  What most people will care about is XFree86/Xorg not having the driver.
+
+Some additional pain:  Just because the driver was written doesn't mean that distributions compiled the driver into their version of XFree86.  This seems to be less of a problem when the switch to Xorg took place, and Xorg started work on modular-izing the source code.
+
+| GPU          | kernel                         | Xorg                                         |
+|--------------|--------------------------------|----------------------------------------------|
+| CL GD-5446   | ©1999 - ?.?.?? - cirrus.ko     | :runner:≤1997 - ≤4.1.0 - cir|clgd5446|cirrus |
+| Rage 128 Pro | ©1999 - ?.?.?? - aty128fb.ko   | ©1999 - ?.?.? - r128                         | 
+| Radeon 7000  | ©2000 - ?.?.?? - radeon.ko     | ©2000 - ?.?.? - ati                          |
+| VGA          | ✔2013 - 3.14 - bochs[_drm].ko | ©2000 - ?.?.? - vesa                         |
+| VMWare SVGA  | ✔2009 - 2.6.33 - vmwgfx.ko    | ©1998 - ?.?.? - vmware                       |
+
+:runner: = Date based on running code<br>
+© = Date based on copyright<br>
+✔ = Date based on git history<br>
 
 ## Networking
 
