@@ -13,7 +13,7 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | Windows 98         | 1998 | Crashes NDIS (networking) |
 | Turbo Linux 6.0    | 2000 | Hangs the cirrus driver.  Hangs LILO. |
 | Windows 2000       | 2000 | No problems |
-| Mandrake Linux 8.1 | 2001 | No problems |
+| Mandrake Linux 8.1 | 2001 | Requires KVM to work.  Kernel hangs without it. |
 | Fedora Core 1      | 2003 | No problems |
 | SuSE Linux 9.3     | 2005 | No problems |
 | Ubuntu 6.06 LTS    | 2006 | No problems |
