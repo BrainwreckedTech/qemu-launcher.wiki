@@ -11,8 +11,9 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | Windows 95         | 1995 Q3 | Assumed from Windows 98 |
 | Red Hat Linux 5.0  | 1997 Q4 | Hangs the cirrus driver |
 | Windows 98         | 1998 Q2 | Crashes NDIS (networking) |
+| Red Hat Linux 5.2  | 1998 Q4 | Hangs in X |
 | Windows 2000       | 2000 Q1 | No problems |
-| Turbo Linux 6.0    | 2000 Q2 | Hangs the cirrus driver.  Hangs LILO. |
+| Turbo Linux 6.0    | 2000 Q2 | Hangs in X.  Hangs LILO. |
 | Mandrake Linux 8.1 | 2001 Q1 | Requires KVM to work.  Kernel hangs without it. |
 | Windows XP HE      | 2001 Q4 | No problems |
 | Fedora Core 1      | 2003 Q4 | No problems |
@@ -92,6 +93,7 @@ Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resol
 | Windows 95       | 1995 Q3 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
 | Red Hat 5.0      | 1997 Q4 | 2.0.32 | N/A   | :shit:     | :clock10:           | :clock10:   | :clock10:        | :clock10: |
 | Windows 98       | 1998 Q2 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Red Hat 5.2      | 1998 Q4 | 2.0.36 | 3.3.2 | :shit:     | :clock10:           | :clock10:   | :clock10:        | :clock10: |
 | Windows 2000 Pro | 2000 Q1 |        |       | :ok:       | :x:                 | :x:         | :clock10:        | :clock10: |
 | Turbo Linux 6.0  | 2000 Q2 | 2.2.14 | 3.3.6 | :shit:     | :x:                 | :x:         | :clock10:        | :clock10: |
 | Mandrake 8.1     | 2001 Q1 | 2.4.8  | 3.3.6 | :warning:  | :x:                 |             | :x:              | :clock10: |
@@ -143,11 +145,12 @@ Networking also relies on OS support.  While Windows support for NE2000 is good,
 
 These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` options.
 
-| Operating System | RTR  | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 | Notes |
-|------------------|:----:|:----------------:|:-------------:|:---------------:|:--------------:|-------|
+| Operating System | RTR     | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 | Notes |
+|------------------|:-------:|:----------------:|:-------------:|:---------------:|:--------------:|-------|
 | Windows 95       | 1995 Q3 | :ok:             | :clock10:     | :clock10:       | :clock10:      |
 | Red Hat 5.0      | 1997 Q4 | :x:              | :ok:          | :clock10:       | :clock10:      |       
 | Windows 98       | 1998 Q2 | :ok:             | :ok:          | :clock10:       | :clock10:      |
+| Red Hat 5.2      | 1998 Q4 | :x:              | :ok:          | :clock10:       | :clock10:      |
 | Windows 2000 Pro | 2000 Q1 | :ok:             | :ok:          | :ok:            | :clock10:      |
 | Turbo Linux 6.0  | 2000 Q2 | :x:              | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
 | Mandrake 8.1     | 2001 Q1 |                  | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
