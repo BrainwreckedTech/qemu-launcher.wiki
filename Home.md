@@ -137,9 +137,9 @@ Some additional pain:  Just because the driver was written doesn't mean that dis
 
 Networking also relies on OS support.  While Windows support for NE2000 is good, Linux support for the card is bleh.  Good NIC support between the two starts with the AMD PCnet card.  The Realtek 8139 also has good support on both Linux and Windows. 
 
-`qcl` uses `ne2k_pci` up to `--pcfrom 1996` and uses `pcnet` for `--pcfrom 1997` and `--pcfrom 1998`
+`qcl` uses `ne2k_pci` up to `--pcfrom 1996` and uses `pcnet` for `--pcfrom 1997` through `--pcfrom 2000`
 
-`qcl` implements `rtl8139` starting with `--pcfrom 2000`
+`qcl` uses `rtl8139` starting with `--pcfrom 2001`
 
 These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` options.
 
