@@ -6,22 +6,23 @@ This is largely documentation of the `--pcfrom` option and why decisions were ma
 
 HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" for safe usage is 2000, `qcl` won't enable KVM acceleration by default until `--pcfrom 2001` is used.  The options `--nohvf`, `--nokvm`, `--usehvf`, and `--usekvm` can be used to override decisions made by `qcl`.  (HVF and KVM are synonymous to `qcl` -- it will use the appropriate accelerator for the platform it's running on.)
 
-| Operating System   | RTR  | KVM Problems |
-|--------------------|:----:|--------------|
-| Windows 95         | 1995 | Assumed from Windows 98 |
-| Red Hat Linux 5.0  | 1997 | Hangs the cirrus driver |
-| Windows 98         | 1998 | Crashes NDIS (networking) |
-| Turbo Linux 6.0    | 2000 | Hangs the cirrus driver.  Hangs LILO. |
-| Windows 2000       | 2000 | No problems |
-| Mandrake Linux 8.1 | 2001 | Requires KVM to work.  Kernel hangs without it. |
-| Fedora Core 1      | 2003 | No problems |
-| SuSE Linux 9.3     | 2005 | No problems |
-| Ubuntu 6.06 LTS    | 2006 | No problems |
-| Ubuntu 6.10 LTS    | 2006 | No problems |
-| Windows Vista      | 2007 | No problems |
-| Ubuntu 7.04 LTS    | 2007 | Hangs the kernel boot |
-| Ubuntu 7.10 LTS    | 2007 | No problems |
-| Ubuntu 8.04 LTS    | 2008 | No problems |
+| Operating System   | RTR     | KVM Problems |
+|--------------------|:-------:|--------------|
+| Windows 95         | 1995 Q3 | Assumed from Windows 98 |
+| Red Hat Linux 5.0  | 1997 Q4 | Hangs the cirrus driver |
+| Windows 98         | 1998 Q2 | Crashes NDIS (networking) |
+| Windows 2000       | 2000 Q1 | No problems |
+| Turbo Linux 6.0    | 2000 Q2 | Hangs the cirrus driver.  Hangs LILO. |
+| Mandrake Linux 8.1 | 2001 Q1 | Requires KVM to work.  Kernel hangs without it. |
+| Windows XP HE      | 2001 Q4 | No problems |
+| Fedora Core 1      | 2003 Q4 | No problems |
+| SuSE Linux 9.3     | 2005 Q2 | No problems |
+| Ubuntu 6.06 LTS    | 2006 Q2 | No problems |
+| Ubuntu 6.10 LTS    | 2006 Q4 | No problems |
+| Windows Vista      | 2007 Q1 | No problems |
+| Ubuntu 7.04 LTS    | 2007 Q2 | Hangs the kernel boot |
+| Ubuntu 7.10 LTS    | 2007 Q4 | No problems |
+| Ubuntu 8.04 LTS    | 2008 Q2 | No problems |
 
 ## CPU selection
 
@@ -87,24 +88,24 @@ Early Linux support for QEMU's VGA can be even worse.  While it _does_ run, the 
 
 Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resolutions.  When it doesn't, the VM hangs.  In the latter case, switching over to `cirrus-vga` solves the problem.  To be honest, Canonical is known for patching the holy bejeezus out of everything.  This includes patches made for compatibility with arcane architectures they choose to support over Debian.  And instead of limiting that patch to that architecture, the patch will carry over to the mainstream platforms as well for the sake of "consistency".  The `bochs_drm` kernel module is a sore example of this, being patched out for _all_ platforms because ppc64le doesn't like it.
 
-| Operating System | RTR  | kernel | X     | cirrus-vga | ati-vga<br>rage128p | vmware-svga | ati-vga<br>rv100 | VGA       |
-|------------------|:----:|:------:|:-----:|:----------:|:-------------------:|:-----------:|:----------------:|:---------:|
-| Windows 95       | 1995 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
-| Red Hat 5.0      | 1997 | 2.0.32 | N/A   | :shit:     | :clock10:           | :clock10:   | :clock10:        | :clock10: |
-| Windows 98       | 1998 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
-| Turbo Linux 6.0  | 2000 | 2.2.14 | 3.3.6 | :shit:     | :x:                 | :x:         | :clock10:        | :clock10: |
-| Windows 2000 Pro | 2000 |        |       | :ok:       | :x:                 | :x:         | :clock10:        | :clock10: |
-| Windows XP       | 2001 |        |       | :ok:       | :x:                 | :x:         | :x:              | :clock10: |
-| Mandrake 8.1     | 2001 | 2.4.8  | 3.3.6 | :warning:  | :x:                 |             | :x:              | :clock10: |
-| Arch Linux 0.1   | 2002 | 2.4.18 | 4.2.0 |            |                     |             |                  | :ok:      |
-| Fedora Core 1    | 2003 | 2.4.22 | 4.3.0 | :ok:       | :shit:              | :ok:        | :shit:           | :ok:      |
-| SuSE 9.3 Pro     | 2005 | 2.6.11 | 6.8.2 |            | :ok:                | :x:         | :ok:             | :warning: |
-| Ubuntu 6.06 LTS  | 2006 | 2.6.15 | 7.0.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
-| Ubuntu 6.10      | 2006 | 2.6.17 | 7.1.1 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
-| Windows Vista HP | 2007 |        |       | :warning:  | :x:                 | :warning:   | :x:              | :ok:      |
-| Ubuntu 7.04      | 2007 | 2.6.20 | 1.3   | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
-| Ubuntu 7.10      | 2007 | 2.6.22 | 7.2.0 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
-| Ubuntu 8.04 LTS  | 2008 | 2.6.24 | 1.4.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
+| Operating System | RTR     | kernel | X     | cirrus-vga | ati-vga<br>rage128p | vmware-svga | ati-vga<br>rv100 | VGA       |
+|------------------|:-------:|:------:|:-----:|:----------:|:-------------------:|:-----------:|:----------------:|:---------:|
+| Windows 95       | 1995 Q3 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Red Hat 5.0      | 1997 Q4 | 2.0.32 | N/A   | :shit:     | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Windows 98       | 1998 Q2 |        |       | :ok:       | :clock10:           | :clock10:   | :clock10:        | :clock10: |
+| Windows 2000 Pro | 2000 Q1 |        |       | :ok:       | :x:                 | :x:         | :clock10:        | :clock10: |
+| Turbo Linux 6.0  | 2000 Q2 | 2.2.14 | 3.3.6 | :shit:     | :x:                 | :x:         | :clock10:        | :clock10: |
+| Mandrake 8.1     | 2001 Q1 | 2.4.8  | 3.3.6 | :warning:  | :x:                 |             | :x:              | :clock10: |
+| Windows XP       | 2001 Q4 |        |       | :ok:       | :x:                 | :x:         | :x:              | :clock10: |
+| Arch Linux 0.1   | 2002 Q1 | 2.4.18 | 4.2.0 |            |                     |             |                  | :ok:      |
+| Fedora Core 1    | 2003 Q4 | 2.4.22 | 4.3.0 | :ok:       | :shit:              | :ok:        | :shit:           | :ok:      |
+| SuSE 9.3 Pro     | 2005 Q2 | 2.6.11 | 6.8.2 |            | :ok:                | :x:         | :ok:             | :warning: |
+| Ubuntu 6.06 LTS  | 2006 Q2 | 2.6.15 | 7.0.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
+| Ubuntu 6.10      | 2006 Q4 | 2.6.17 | 7.1.1 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Windows Vista HP | 2007 Q1 |        |       | :warning:  | :x:                 | :warning:   | :x:              | :ok:      |
+| Ubuntu 7.04      | 2007 Q2 | 2.6.20 | 1.3   | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Ubuntu 7.10      | 2007 Q4 | 2.6.22 | 7.2.0 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Ubuntu 8.04 LTS  | 2008 Q1 | 2.6.24 | 1.4.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
 
 :clock10: = OS pre-dates GPU <br>
 :x: = No drivers / does not work at all<br>
@@ -145,21 +146,22 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 
 | Operating System | RTR  | ne2k_pci<br>1988 | pcnet<br>1996 | rtl8139<br>1999 | e1000e<br>2013 | Notes |
 |------------------|:----:|:----------------:|:-------------:|:---------------:|:--------------:|-------|
-| Windows 95       | 1995 | :ok:             | :clock10:     | :clock10:       | :clock10:      |
-| Red Hat 5.0      | 1997 | :x:              | :ok:          | :clock10:       | :clock10:      |       
-| Windows 98       | 1998 | :ok:             | :ok:          | :clock10:       | :clock10:      |
-| Turbo Linux 6.0  | 2000 | :x:              | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
-| Windows 2000 Pro | 2000 | :ok:             | :ok:          | :ok:            | :clock10:      |
-| Windows XP HE    | 2001 | :ok:             | :ok:          | :ok:            | :clock10:      |
-| Mandrake 8.1     | 2001 |                  | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
-| Arch Linux 0.1   | 2002 |                  |               |                 | :clock10:      |
-| Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
-| SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
-| Ubuntu 6.10      | 2006 |                  |               | :ok:            | :clock10:      |
-| Windows Vista HP | 2007 | :x:              | :x:           | :ok:            | :clock10:      | NE2000 and PCnet no longer included |
-| Ubuntu 7.04      | 2007 |                  |               | :ok:            | :clock10:      |
-| Ubuntu 7.10      | 2007 |                  |               | :ok:            | :clock10:      |
-| Ubuntu 8.04 LTS  | 2008 |                  |               | :ok:            | :clock10:      |
+| Windows 95       | 1995 Q3 | :ok:             | :clock10:     | :clock10:       | :clock10:      |
+| Red Hat 5.0      | 1997 Q4 | :x:              | :ok:          | :clock10:       | :clock10:      |       
+| Windows 98       | 1998 Q2 | :ok:             | :ok:          | :clock10:       | :clock10:      |
+| Windows 2000 Pro | 2000 Q1 | :ok:             | :ok:          | :ok:            | :clock10:      |
+| Turbo Linux 6.0  | 2000 Q2 | :x:              | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
+| Mandrake 8.1     | 2001 Q1 |                  | :ok:          | :x:             | :clock10:      | Realtek 8139 detected but doesn't work |
+| Windows XP HE    | 2001 Q4 | :ok:             | :ok:          | :ok:            | :clock10:      |
+| Arch Linux 0.1   | 2002 Q1 |                  |               |                 | :clock10:      |
+| Fedora Core 1    | 2003 Q4 |                  | :ok:          | :ok:            | :clock10:      |
+| SuSE 9.3 Pro     | 2005 Q2 |                  | :ok:          | :ok:            | :clock10:      |
+| Ubuntu 6.04  LTS | 2006 Q2 |                  |               | :ok:            | :clock10:      |
+| Ubuntu 6.10      | 2006 Q4 |                  |               | :ok:            | :clock10:      |
+| Windows Vista HP | 2007 Q1 | :x:              | :x:           | :ok:            | :clock10:      | NE2000 and PCnet no longer included |
+| Ubuntu 7.04      | 2007 Q2 |                  |               | :ok:            | :clock10:      |
+| Ubuntu 7.10      | 2007 Q4 |                  |               | :ok:            | :clock10:      |
+| Ubuntu 8.04 LTS  | 2008 Q2 |                  |               | :ok:            | :clock10:      |
 
 ## Pointing Device
 
