@@ -28,15 +28,13 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 
 CPU parameters are pretty much an exact reflection of what was available at the time.  Operating systems give a large leeway to the processors they run on.
 
-QEMU does not provide a `pentium4` option.  This is probably due to the then-exclusive (i786/pentium4) instruction set not seeing much use in the 32-bit space, with everyone sticking with the Pentium III (i686) instead.  The Pentium 4 was released in 2000, and Hyper Threading was introduced in 2004.  But with no pentium4 target in QEMU, there _is_ a bit of a gap.
-
-(The i786/pentium4 instruction set sees full use in all 64-bit CPUs as they are part of the x86_64_v1 spec.)
+QEMU does not provide a `pentium4` option, which seems like a gaffe until you realize that `coreduo` is the exact same thing instuctions-wise.  QCL aliases `pentium4` as an alternate name to `coreduo`.
 
 While AMD released the AMD Athlon 64 in 2003, there is no `ahtlon64` target.  There _is_ an `athlon` target, but it's the original 32-bit one from 1999.  The next-best thing from QEMU is Opteron_G1.
 
 As far as the `athlon` target is concerned, that's passed on in favor of Pentium III since AMD has announced that it even they will be dropping 3DNow! instructions from their future processors.
 
-Core count clamping is based on real _consumer_ hardware.  For Windows 95/98/ME, this really should not be overridden as they were never designed with SMP in mind.  Windows 2000 _was_ designed with SMP in mind. but the Professional version is restricted to 2 CPUs. (The concept of multi-core CPUs was not a thing when Windows 2000 was released, so the only way to do SMP was more CPUs.)  Older Linuxes will also not support SMP if that wasn't a thing when the OS was released.  (There will usually be an SMP kernel option if your legacy Linux distro supports it.)
+Core count clamping is based on real _consumer_ hardware.  For Windows 95/98/ME, this really should not be overridden as they were never designed with SMP in mind.  Windows 2000 _was_ designed with SMP in mind, but the Professional version is restricted to 2 CPUs. (The concept of multi-core CPUs was not a thing when Windows 2000 was released, so the only way to do SMP was more CPUs.)  Older Linuxes will also not support SMP if that wasn't a thing when the OS was released.  (There will usually be an SMP kernel option if your legacy Linux distro supports it.)
 
 Keep in mind that `qcl` will only "clamp" core counts.  This means that if auto-detection suggests running with 4 cores, it will not bump up the core count to 12 because you want to run a Westmere or later CPU.  But if you want to run a pentium3 CPU, `qcl` will take that 4-core auto-detection and bump it down to 1.
 
@@ -78,6 +76,7 @@ Windows 95/98/ME all have a bug that occurs when there's 480MB or more of RAM.
 | 2005 |         |                 |         | 8GB         |
 
 After 2005 `qcl` sets the RAM limiter to 999999999
+
 ## GPU Selection
 
 While choosing a CPU can be done largely independent of the operating system in use, GPU selection relies more on what drivers operating sytems bundled at the time.  Unfortunately, QEMU does not offer much in the way of emulating real hardware.  The `ati-vga` options are mostly aimed at Macs and are rendered moot as options by VESA (VGA) support.
