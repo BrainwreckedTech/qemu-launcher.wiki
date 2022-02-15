@@ -101,7 +101,7 @@ Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resol
 | SuSE 9.3 Pro     | 2005 | 2.6.11 | 6.8.2 |            | :ok:                | :x:         | :ok:             | :warning: |
 | Ubuntu 6.06 LTS  | 2006 | 2.6.15 | 7.0.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
 | Ubuntu 6.10      | 2006 | 2.6.17 | 7.1.1 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
-| Windows Vista HP | 2007 |        |       |            |                     |             |                  |           |
+| Windows Vista HP | 2007 |        |       |            |                     |             |                  | :ok:      |
 | Ubuntu 7.04      | 2007 | 2.6.20 | 1.3   | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
 | Ubuntu 7.10      | 2007 | 2.6.22 | 7.2.0 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
 | Ubuntu 8.04 LTS  | 2008 | 2.6.24 | 1.4.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
