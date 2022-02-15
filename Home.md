@@ -148,7 +148,7 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 | Windows 95       | 1995 | :ok:             | :clock10:     | :clock10:       | :clock10:      |
 | Red Hat 5.0      | 1997 | :x:              | :ok:          | :clock10:       | :clock10:      |
 | Windows 98       | 1998 | :ok:             | :ok:          | :clock10:       | :clock10:      |
-| Turbo Linux 6.0  | 2000 | :x:              | :ok:          | :ok:            | :clock10:      |
+| Turbo Linux 6.0  | 2000 | :x:              | :ok:          | :x:             | :clock10:      |
 | Windows 2000 Pro | 2000 | :ok:             | :ok:          | :ok:            | :clock10:      |
 | Windows XP       | 2001 | :ok:             | :ok:          | :ok:            | :clock10:      |
 | Mandrake 8.1     | 2001 |                  | :ok:          | :ok:            | :clock10:      |
