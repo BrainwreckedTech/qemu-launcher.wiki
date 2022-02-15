@@ -18,6 +18,7 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | SuSE Linux 9.3     | 2005 | No problems |
 | Ubuntu 6.06 LTS    | 2006 | No problems |
 | Ubuntu 6.10 LTS    | 2006 | No problems |
+| Windows Vista      | 2007 | No problems |
 | Ubuntu 7.04 LTS    | 2007 | Hangs the kernel boot |
 | Ubuntu 7.10 LTS    | 2007 | No problems |
 | Ubuntu 8.04 LTS    | 2008 | No problems |
@@ -100,6 +101,7 @@ Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resol
 | SuSE 9.3 Pro     | 2005 | 2.6.11 | 6.8.2 |            | :ok:                | :x:         | :ok:             | :warning: |
 | Ubuntu 6.06 LTS  | 2006 | 2.6.15 | 7.0.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
 | Ubuntu 6.10      | 2006 | 2.6.17 | 7.1.1 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
+| Windows Vista HP | 2007 |        |       |            |                     |             |                  |           |
 | Ubuntu 7.04      | 2007 | 2.6.20 | 1.3   | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
 | Ubuntu 7.10      | 2007 | 2.6.22 | 7.2.0 | :ok:       | :x:                 | :ok:        | :x:              | :x:       |
 | Ubuntu 8.04 LTS  | 2008 | 2.6.24 | 1.4.0 | :ok:       | :x:                 | :ok:        | :x:              | :sos:     |
@@ -154,6 +156,7 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 | Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
 | SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
 | Ubuntu 6.10      | 2006 |                  |               | :ok:            | :clock10:      |
+| Windows Vista HP | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 7.04      | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 7.10      | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 8.04 LTS  | 2008 |                  |               | :ok:            | :clock10:      |
