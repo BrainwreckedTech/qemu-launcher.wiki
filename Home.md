@@ -188,8 +188,8 @@ The pointing device `qcl` chooses can always be over-ridden with `--mouse` and `
 | 1997 | pc      | :x: | pentium2         | 1   | 256MB      | F/I/S   | am53c974  | cirrus-vga | pcnet   | PS/2       | sb16           |
 | 1998 | pc      | :x: | pentium2         | 1   | 384MB      | F/I/S   | am53c974  | cirrus-vga | pcnet   | PS/2       | sb16           |   
 | 1999 | pc      | :x: | pentium3         | 1   | 448MB      | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | sb16           |
-| 2000 | pc      | :x: | pentium3         | 1   | 768MB      | F/I/S   | dc390     | cirrus-vga | rtl8139 | PS/2       | ac97           |
-| 2001 | pc      | :o: | pentium3         | 1   | 1GB        | F/I/S   | dc390     | cirrus-vga | rtl8139 | PS/2       | ac97           |
+| 2000 | pc      | :x: | pentium3         | 1   | 768MB      | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | ac97           |
+| 2001 | pc      | :o: | pentium3         | 1   | 1GB        | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | ac97           |
 | 2002 | pc      | :o: | pentium3         | 1   | 2GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
 | 2003 | pc      | :o: | pentium3         | 1   | 3GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
 | 2004 | pc      | :o: | Opteron_G1       | 1   | 4GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
