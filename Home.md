@@ -156,7 +156,7 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 | Fedora Core 1    | 2003 |                  | :ok:          | :ok:            | :clock10:      |
 | SuSE 9.3 Pro     | 2005 |                  | :ok:          | :ok:            | :clock10:      |
 | Ubuntu 6.10      | 2006 |                  |               | :ok:            | :clock10:      |
-| Windows Vista HP | 2007 |                  |               | :ok:            | :clock10:      |
+| Windows Vista HP | 2007 | :x:              | :x:           | :ok:            | :clock10:      |
 | Ubuntu 7.04      | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 7.10      | 2007 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 8.04 LTS  | 2008 |                  |               | :ok:            | :clock10:      |
