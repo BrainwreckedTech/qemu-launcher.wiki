@@ -19,11 +19,11 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | Operating System   | RTR     | KVM Problems |
 |--------------------|:-------:|--------------|
 | Windows 95         | 1995 Q3 | Assumed from Windows 98 |
-| Red Hat Linux 5.0  | 1997 Q4 | Hangs the cirrus driver |
+| Red Hat Linux 5.0  | 1997 Q4 | Hangs in X |
 | Windows 98         | 1998 Q2 | Crashes NDIS (networking) |
 | Red Hat Linux 5.2  | 1998 Q4 | Hangs in X |
 | Windows 2000       | 2000 Q1 | No problems |
-| Turbo Linux 6.0    | 2000 Q2 | Hangs in X.  Hangs LILO. |
+| Turbo Linux 6.0    | 2000 Q2 | Hangs LILO. |
 | Mandrake Linux 8.1 | 2001 Q1 | Requires KVM to work.  Kernel hangs without it. |
 | Windows XP HE      | 2001 Q4 | No problems |
 | Fedora Core 1      | 2003 Q4 | No problems |
@@ -31,7 +31,7 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | Ubuntu 6.06 LTS    | 2006 Q2 | No problems |
 | Ubuntu 6.10 LTS    | 2006 Q4 | No problems |
 | Windows Vista      | 2007 Q1 | No problems |
-| Ubuntu 7.04 LTS    | 2007 Q2 | Hangs the kernel boot |
+| Ubuntu 7.04 LTS    | 2007 Q2 | Hangs kernel boot |
 | Ubuntu 7.10 LTS    | 2007 Q4 | No problems |
 | Ubuntu 8.04 LTS    | 2008 Q2 | No problems |
 
