@@ -2,6 +2,18 @@
 
 This is largely documentation of the `--pcfrom` option and why decisions were made they way that they were.
 
+# VirtIO availability.
+
+| Feature        | Kernel version | Year    |
+|----------------|----------------|---------|
+| Genereal       | 2.6.24         | 2008 Q1 |
+| Memory Ballon  | 2.6.25         | 2008 Q2 |
+| PCI Devices    | 2.6.25         | 2008 Q2 |
+| Bochs Display  | 3.14           | 2014 Q1 |
+| Input          | 4.1            | 2015 Q2 |
+| Memory Hotplug | 5.8            | 2020 Q3 |
+| DMA Buffers    | 5.10           | 2020 Q4 |
+
 ## HVF/KVM Accelleration
 
 HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" for safe usage is 2000, `qcl` won't enable KVM acceleration by default until `--pcfrom 2001` is used.  The options `--nohvf`, `--nokvm`, `--usehvf`, and `--usekvm` can be used to override decisions made by `qcl`.  (HVF and KVM are synonymous to `qcl` -- it will use the appropriate accelerator for the platform it's running on.)
