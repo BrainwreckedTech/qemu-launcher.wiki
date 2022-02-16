@@ -2,7 +2,7 @@
 
 This is largely documentation of the `--pcfrom` option and why decisions were made they way that they were.
 
-# VirtIO availability.
+## VirtIO availability.
 
 | Feature        | Kernel version | Year    |
 |----------------|----------------|---------|
