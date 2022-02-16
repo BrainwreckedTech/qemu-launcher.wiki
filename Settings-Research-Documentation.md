@@ -1,6 +1,6 @@
 This is Documentation of the `--pcfrom` option and why decisions were made they way that they were.
 
-# VirtIO availability.
+# VirtIO Availability.
 
 | Feature        | Kernel version | Year    |
 |----------------|----------------|---------|
@@ -11,6 +11,8 @@ This is Documentation of the `--pcfrom` option and why decisions were made they 
 | Input          | 4.1            | 2015 Q2 |
 | Memory Hotplug | 5.8            | 2020 Q3 |
 | DMA Buffers    | 5.10           | 2020 Q4 |
+
+Due to Ubuntu 8.04's April release, it just barely misses out on kernel version 2.6.25.  Both Fedora's and openSUSE's 2008 releases include kernel 2.6.25 or later.  From 2009 forward, it is safe to stop using `--pcfrom` for Linux guests and use VirtIO instead.  Windows never includes VirtIO stuff in its installation media, so enabling VirtIO depends on [installing the drivers](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/latest-virtio/virtio-win.iso).
 
 # HVF/KVM Accelleration
 
