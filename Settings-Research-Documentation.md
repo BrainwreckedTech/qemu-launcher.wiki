@@ -195,19 +195,21 @@ The pointing device `qcl` chooses can always be over-ridden with `--mouse` and `
 
 # The End Result
 
+Note: As mentioned above, coreduo is functionally the same as the non-existent-to-QEMU pentium4.
+
 | Year | Machine | KVM | CPU              | SMP | RAM        | Storage | SCSI Card | GPU        | NIC     | Mouse      | Sound          |
 |------|:-------:|:---:|:----------------:|:---:|:----------:|---------|-----------|------------|---------|------------|----------------|
-| 1995 | pc      | :x: | 486              | 1   | 64MB       | F/I/S   | am53c974  | cirrus-vga | ne2k    | PS/2       | sb16           |
+| 1995 | pc      | :x: | pentium          | 1   | 64MB       | F/I/S   | am53c974  | cirrus-vga | ne2k    | PS/2       | sb16           |
 | 1996 | pc      | :x: | pentium          | 1   | 128MB      | F/I/S   | am53c974  | cirrus-vga | ne2k    | PS/2       | sb16           |
 | 1997 | pc      | :x: | pentium2         | 1   | 256MB      | F/I/S   | am53c974  | cirrus-vga | pcnet   | PS/2       | sb16           |
 | 1998 | pc      | :x: | pentium2         | 1   | 384MB      | F/I/S   | am53c974  | cirrus-vga | pcnet   | PS/2       | sb16           |   
 | 1999 | pc      | :x: | pentium3         | 1   | 448MB      | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | sb16           |
-| 2000 | pc      | :x: | pentium3         | 1   | 768MB      | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | ac97           |
-| 2001 | pc      | :o: | pentium3         | 1   | 1GB        | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | ac97           |
-| 2002 | pc      | :o: | pentium3         | 1   | 2GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
-| 2003 | pc      | :o: | pentium3         | 1   | 3GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
+| 2000 | pc      | :x: | coreduo          | 1   | 768MB      | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | ac97           |
+| 2001 | pc      | :o: | coreduo          | 1   | 1GB        | F/I/S   | dc390     | cirrus-vga | pcnet   | PS/2       | ac97           |
+| 2002 | pc      | :o: | coreduo          | 1   | 2GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
+| 2003 | pc      | :o: | coreduo          | 1   | 3GB        | F/I/S   | dc390     | VGA        | rtl8139 | PS/2       | ac97           |
 | 2004 | pc      | :o: | Opteron_G1       | 1   | 4GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
-| 2006 | pc      | :o: | Conroe           | 2   | 8GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
+| 2006 | pc      | :o: | core2duo         | 2   | 8GB        | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
 | 2007 | pc      | :o: | Penryn           | 4   | :infinity: | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
 | 2008 | pc      | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S   | dc390     | VGA        | rtl8139 | usb-tablet | ac97           |
 | 2009 | q35     | :o: | Nehalem-IBRS     | 8   | :infinity: | F/I/S/A | dc390     | VGA        | rtl8139 | usb-tablet | ich9-intel-hda |
