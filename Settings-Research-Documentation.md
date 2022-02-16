@@ -1,8 +1,6 @@
-# Settings Research Documentation
+This is Documentation of the `--pcfrom` option and why decisions were made they way that they were.
 
-This is largely documentation of the `--pcfrom` option and why decisions were made they way that they were.
-
-## VirtIO availability.
+# VirtIO availability.
 
 | Feature        | Kernel version | Year    |
 |----------------|----------------|---------|
@@ -14,7 +12,7 @@ This is largely documentation of the `--pcfrom` option and why decisions were ma
 | Memory Hotplug | 5.8            | 2020 Q3 |
 | DMA Buffers    | 5.10           | 2020 Q4 |
 
-## HVF/KVM Accelleration
+# HVF/KVM Accelleration
 
 HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" for safe usage is 2000, `qcl` won't enable KVM acceleration by default until `--pcfrom 2001` is used.  The options `--nohvf`, `--nokvm`, `--usehvf`, and `--usekvm` can be used to override decisions made by `qcl`.  (HVF and KVM are synonymous to `qcl` -- it will use the appropriate accelerator for the platform it's running on.)
 
@@ -37,7 +35,7 @@ HVF/KVM Accelleration causes problem with older code.  Since the "turn-around" f
 | Ubuntu 7.10 LTS    | 2007 Q4 | No problems |
 | Ubuntu 8.04 LTS    | 2008 Q2 | No problems |
 
-## CPU selection
+# CPU selection
 
 CPU parameters are pretty much an exact reflection of what was available at the time.  Operating systems give a large leeway to the processors they run on.
 
@@ -68,7 +66,7 @@ You can force a core count with `--cores <n>` if you do not like what `qcl` sugg
 
 VirtIO was introduced in 2013, so hardware targeting stops here in favor of using VirtIO.
 
-## RAM Capacity
+# RAM Capacity
 
 `qcl` tries to represent what was available at the time while also considering OS limitations.
 
@@ -90,7 +88,7 @@ Windows 95/98/ME all have a bug that occurs when there's 480MB or more of RAM.
 
 After 2005 `qcl` sets the RAM limiter to 999999999
 
-## GPU Selection
+# GPU Selection
 
 While choosing a CPU can be done largely independent of the operating system in use, GPU selection relies more on what drivers operating sytems bundled at the time.  Unfortunately, QEMU does not offer much in the way of emulating real hardware.  The `ati-vga` options are mostly aimed at Macs and are rendered moot as options by VESA (VGA) support.
 
@@ -127,7 +125,7 @@ Ubuntu `vesa` support is puzzling.  When it works, it defaults to gigantic resol
 :warning: = Uses wrong driver, but works<br>
 :ok: = Fully works.
 
-### Linux Support
+## Linux Support
 
 Linux support can be tracked back to when modules first appear in the kernel or Xorg git repositories.  Unfortunately, there are transitions that makes complete reverse traversal impossible.  The Linux kernel moved to git in 2005.  And Xorg split from XFree86 starting in 2003.  So tracking anything before these dates relies on copyright notices and actually running code.
 
@@ -147,7 +145,7 @@ Some additional pain:  Just because the driver was written doesn't mean that dis
 © = Date based on copyright<br>
 ✔ = Date based on git history<br>
 
-## Networking
+# Networking
 
 Networking also relies on OS support.  While Windows support for NE2000 is good, Linux support for the card is bleh.  Good NIC support between the two starts with the AMD PCnet card.  The Realtek 8139 also has good support on both Linux and Windows. 
 
@@ -177,7 +175,7 @@ These choices can be overridden with the `--ne2k`, `--pcnet`, and `--realtek` op
 | Ubuntu 7.10      | 2007 Q4 |                  |               | :ok:            | :clock10:      |
 | Ubuntu 8.04 LTS  | 2008 Q2 |                  |               | :ok:            | :clock10:      |
 
-## Pointing Device
+# Pointing Device
 
 On Windows, support for tablet devices starts with Windows 2000.  It works as expected, end of story.  Delightfully boring.
 
@@ -193,7 +191,7 @@ Given that Fedora Core 1 loses all mouse movement with `usb-tablet`, `qcl` doesn
 
 The pointing device `qcl` chooses can always be over-ridden with `--mouse` and `--tablet`.
 
-## The End Result
+# The End Result
 
 | Year | Machine | KVM | CPU              | SMP | RAM        | Storage | SCSI Card | GPU        | NIC     | Mouse      | Sound          |
 |------|:-------:|:---:|:----------------:|:---:|:----------:|---------|-----------|------------|---------|------------|----------------|
