@@ -71,8 +71,9 @@ You can force a core count with `--cores <n>` if you do not like what `qcl` sugg
 | 2010 | Westmere    |  12   |
 | 2011 | SandyBridge |  12   |
 | 2013 | Haswell     |  12   |
+| 2014 | Broadwell   |  12   |
 
-VirtIO was introduced in 2013, so hardware targeting stops here in favor of using VirtIO.
+VirtIO was introduced in 2008 and rounded out by 2015, so hardware targeting stops here in favor of using VirtIO.
 
 # RAM Capacity
 
