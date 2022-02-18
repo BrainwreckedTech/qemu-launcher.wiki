@@ -1,5 +1,11 @@
 This is Documentation of the `--pcfrom` option and why decisions were made they way that they were.
 
+# Fresh Vs. Stable
+
+Red Hat Linux (not Enterprise), Fedora, SuSE (up through 9.3), openSUSE (starting with 10.0), and Ubuntu are/were "fresh" distros that are/were only a step behind the latest-greatest kernel and XFree86/X11/Xorg releases.  These distros (and their derivaties) are used to test functionality with QEMU.
+
+SUSE Enterprise Linux ≥ 10.0 and Debian are "stable" distros that stay quite a distance back from current releases, which makes them usuitable for feature testing.
+
 # VirtIO Availability.
 
 | Feature        | Kernel version | Year    |
